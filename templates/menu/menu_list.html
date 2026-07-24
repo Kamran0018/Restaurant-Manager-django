@@ -34,7 +34,7 @@
         </div>
 
         <!-- Category Filters -->
-        <div class="category-cards-grid mb-5">
+        <div class="category-cards-grid mb-4">
             <a href="{% url 'menu:list' %}"
                class="category-card-item {% if not selected_category %}active{% endif %}">
                 <div class="category-card-img-wrapper">
@@ -66,51 +66,69 @@
             {% endfor %}
         </div>
 
-        <!-- Filter & Sort Options -->
-        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
-            <!-- Dietary Filter Pills -->
-            <div class="d-flex gap-2 align-items-center flex-wrap">
-                <span class="text-muted small fw-semibold"><i class="bi bi-funnel me-1"></i>Filter:</span>
-                <div class="d-flex gap-1">
-                    <a href="{% url 'menu:list' %}{% if selected_category %}?category={{ selected_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}"
-                       class="category-pill {% if not diet_filter %}active{% endif %}" style="padding: 0.35rem 0.9rem; font-size: 0.8rem;">
-                        All
-                    </a>
-                    <a href="{% url 'menu:list' %}?diet=veg{% if selected_category %}&category={{ selected_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}"
-                       class="category-pill {% if diet_filter == 'veg' %}active{% endif %}" style="padding: 0.35rem 0.9rem; font-size: 0.8rem;">
-                        🌱 Veg
-                    </a>
-                    <a href="{% url 'menu:list' %}?diet=non_veg{% if selected_category %}&category={{ selected_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}"
-                       class="category-pill {% if diet_filter == 'non_veg' %}active{% endif %}" style="padding: 0.35rem 0.9rem; font-size: 0.8rem;">
-                        🍖 Non-Veg
-                    </a>
-                    <a href="{% url 'menu:list' %}?diet=spicy{% if selected_category %}&category={{ selected_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}"
-                       class="category-pill {% if diet_filter == 'spicy' %}active{% endif %}" style="padding: 0.35rem 0.9rem; font-size: 0.8rem;">
-                        🌶 Spicy
-                    </a>
+        <!-- Filter & Sort Options (Responsive 2x2 Grid Pills on Mobile) -->
+        <div class="filter-card-wrapper p-3 p-md-4 mb-4">
+            <div class="row g-3">
+                <!-- Dietary Filter Pills -->
+                <div class="col-12 col-lg-6">
+                    <div class="filter-label mb-2"><i class="bi bi-funnel me-1"></i>Filter:</div>
+                    <div class="row g-2">
+                        <div class="col-6 col-sm-3">
+                            <a href="{% url 'menu:list' %}{% if selected_category %}?category={{ selected_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}"
+                               class="category-pill w-100 text-center {% if not diet_filter %}active{% endif %}">
+                                All
+                            </a>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <a href="{% url 'menu:list' %}?diet=veg{% if selected_category %}&category={{ selected_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}"
+                               class="category-pill category-pill-veg w-100 text-center {% if diet_filter == 'veg' %}active{% endif %}">
+                                🌱 Veg
+                            </a>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <a href="{% url 'menu:list' %}?diet=non_veg{% if selected_category %}&category={{ selected_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}"
+                               class="category-pill category-pill-non-veg w-100 text-center {% if diet_filter == 'non_veg' %}active{% endif %}">
+                                🍖 Non-Veg
+                            </a>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <a href="{% url 'menu:list' %}?diet=spicy{% if selected_category %}&category={{ selected_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}"
+                               class="category-pill category-pill-spicy w-100 text-center {% if diet_filter == 'spicy' %}active{% endif %}">
+                                🌶 Spicy
+                            </a>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Sort Options -->
-            <div class="d-flex gap-2 align-items-center">
-                <span class="text-muted small fw-semibold"><i class="bi bi-sort-down me-1"></i>Sort:</span>
-                <div class="d-flex gap-1">
-                    <a href="{% url 'menu:list' %}?sort=newest{% if selected_category %}&category={{ selected_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if diet_filter %}&diet={{ diet_filter }}{% endif %}"
-                       class="category-pill {% if sort_by == 'newest' %}active{% endif %}" style="padding: 0.35rem 0.9rem; font-size: 0.8rem;">
-                        Newest
-                    </a>
-                    <a href="{% url 'menu:list' %}?sort=price_low{% if selected_category %}&category={{ selected_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if diet_filter %}&diet={{ diet_filter }}{% endif %}"
-                       class="category-pill {% if sort_by == 'price_low' %}active{% endif %}" style="padding: 0.35rem 0.9rem; font-size: 0.8rem;">
-                        Price ↑
-                    </a>
-                    <a href="{% url 'menu:list' %}?sort=price_high{% if selected_category %}&category={{ selected_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if diet_filter %}&diet={{ diet_filter }}{% endif %}"
-                       class="category-pill {% if sort_by == 'price_high' %}active{% endif %}" style="padding: 0.35rem 0.9rem; font-size: 0.8rem;">
-                        Price ↓
-                    </a>
-                    <a href="{% url 'menu:list' %}?sort=name{% if selected_category %}&category={{ selected_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if diet_filter %}&diet={{ diet_filter }}{% endif %}"
-                       class="category-pill {% if sort_by == 'name' %}active{% endif %}" style="padding: 0.35rem 0.9rem; font-size: 0.8rem;">
-                        A-Z
-                    </a>
+                <!-- Sort Options Pills -->
+                <div class="col-12 col-lg-6">
+                    <div class="filter-label mb-2"><i class="bi bi-sort-down me-1"></i>Sort:</div>
+                    <div class="row g-2">
+                        <div class="col-6 col-sm-3">
+                            <a href="{% url 'menu:list' %}?sort=newest{% if selected_category %}&category={{ selected_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if diet_filter %}&diet={{ diet_filter }}{% endif %}"
+                               class="category-pill w-100 text-center {% if sort_by == 'newest' %}active{% endif %}">
+                                Newest
+                            </a>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <a href="{% url 'menu:list' %}?sort=price_low{% if selected_category %}&category={{ selected_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if diet_filter %}&diet={{ diet_filter }}{% endif %}"
+                               class="category-pill w-100 text-center {% if sort_by == 'price_low' %}active{% endif %}">
+                                Price ↑
+                            </a>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <a href="{% url 'menu:list' %}?sort=price_high{% if selected_category %}&category={{ selected_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if diet_filter %}&diet={{ diet_filter }}{% endif %}"
+                               class="category-pill w-100 text-center {% if sort_by == 'price_high' %}active{% endif %}">
+                                Price ↓
+                            </a>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <a href="{% url 'menu:list' %}?sort=name{% if selected_category %}&category={{ selected_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}{% if diet_filter %}&diet={{ diet_filter }}{% endif %}"
+                               class="category-pill w-100 text-center {% if sort_by == 'name' %}active{% endif %}">
+                                A-Z
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -151,7 +169,7 @@
                                 <span><i class="bi bi-fire"></i> {{ item.calories }} cal</span>
                             {% endif %}
                             {% if item.average_rating %}
-                                <span><i class="bi bi-star-fill" style="color: #fbbf24;"></i> {{ item.average_rating }}</span>
+                                <span><i class="bi bi-star-fill text-warning"></i> {{ item.average_rating }}</span>
                             {% endif %}
                         </div>
                         <div class="food-card-footer">
@@ -181,10 +199,7 @@
                 <div class="empty-state">
                     <div class="empty-state-icon"><i class="bi bi-search"></i></div>
                     <h3>No Dishes Found</h3>
-                    <p>Try adjusting your search or filter criteria.</p>
-                    <a href="{% url 'menu:list' %}" class="btn btn-gradient-primary">
-                        <i class="bi bi-arrow-left me-2"></i>View All
-                    </a>
+                    <p>Try adjusting your search or filter options.</p>
                 </div>
             </div>
             {% endfor %}

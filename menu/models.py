@@ -104,9 +104,17 @@ class MenuItem(models.Model):
             if os.path.exists(items_dir):
                 target_base = os.path.basename(self.image.name)
                 clean_target = os.path.splitext(target_base)[0].replace(' ', '').replace('_', '').lower()
+                
+                # 1. Exact match
                 for filename in os.listdir(items_dir):
                     clean_file = os.path.splitext(filename)[0].replace(' ', '').replace('_', '').lower()
-                    if clean_file and (clean_file == clean_target or clean_target.startswith(clean_file[:7]) or clean_file.startswith(clean_target[:7])):
+                    if clean_file == clean_target:
+                        return f"{settings.MEDIA_URL}menu_items/{filename}"
+                
+                # 2. Substring match
+                for filename in os.listdir(items_dir):
+                    clean_file = os.path.splitext(filename)[0].replace(' ', '').replace('_', '').lower()
+                    if clean_file and (clean_file in clean_target or clean_target in clean_file):
                         return f"{settings.MEDIA_URL}menu_items/{filename}"
             return self.image.url
         except Exception:

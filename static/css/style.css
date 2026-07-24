@@ -1706,3 +1706,238 @@ body {
 ::-webkit-scrollbar-thumb:hover {
     background: var(--primary);
 }
+
+/* ---- Category & Filter Pill Ultra-Crisp Styling ---- */
+.filter-card-wrapper {
+    background: var(--surface-1) !important;
+    border: 2px solid var(--glass-border) !important;
+    border-radius: var(--card-radius) !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+.filter-label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--primary) !important;
+}
+
+.category-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 2px solid var(--surface-3);
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    font-weight: 700;
+    white-space: nowrap;
+    width: 100%;
+    text-align: center;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-decoration: none !important;
+}
+.category-pill:hover {
+    transform: translateY(-2px);
+    border-color: #ff5e36;
+    color: #ff5e36;
+    background: var(--surface-3);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+.category-pill.active {
+    background: linear-gradient(135deg, #ff5e36 0%, #f43f5e 100%) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: 0 6px 20px rgba(255, 94, 54, 0.5) !important;
+    transform: translateY(-1px);
+}
+.category-pill-veg.active {
+    background: #27c664 !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 15px rgba(39, 198, 100, 0.4) !important;
+}
+.category-pill-non-veg.active {
+    background: #e64a45 !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 15px rgba(230, 74, 69, 0.4) !important;
+}
+.category-pill-spicy.active {
+    background: #e58e12 !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 15px rgba(229, 142, 18, 0.4) !important;
+}
+
+/* Light Theme High Contrast Pill Overrides */
+[data-bs-theme="light"] .filter-card-wrapper {
+    background: #ffffff !important;
+    border: 2px solid #e2e8f0 !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06) !important;
+}
+[data-bs-theme="light"] .category-pill {
+    background: #f1f5f9;
+    border: 2px solid #cbd5e1;
+    color: #0f172a;
+}
+[data-bs-theme="light"] .category-pill:hover {
+    border-color: #ff5e36;
+    color: #ff5e36;
+    background: #e2e8f0;
+}
+
+/* ---- Food Badges Matched Exactly to User Reference Screenshots ---- */
+.food-card-badges {
+    position: absolute !important;
+    top: 12px !important;
+    left: 12px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    z-index: 10 !important;
+}
+
+.food-badge {
+    padding: 6px 14px !important;
+    border-radius: 50px !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    font-family: 'Outfit', sans-serif !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    border: none !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25) !important;
+    text-transform: none !important;
+    transition: transform 0.2s ease !important;
+}
+.food-badge:hover {
+    transform: scale(1.05) !important;
+}
+.food-badge.veg {
+    background-color: #27c664 !important;
+    color: #ffffff !important;
+}
+.food-badge.non-veg {
+    background-color: #e64a45 !important;
+    color: #ffffff !important;
+}
+.food-badge.spicy {
+    background-color: #e58e12 !important;
+    color: #ffffff !important;
+}
+
+/* ---- Category Cards Bar Single-Row & Glowing Active Effect ---- */
+.category-cards-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    gap: 1.25rem !important;
+    padding: 0.75rem 0.5rem 1rem 0.5rem !important;
+    scrollbar-width: none !important;
+    max-width: 100% !important;
+}
+.category-cards-grid::-webkit-scrollbar {
+    display: none !important;
+}
+
+.category-card-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-decoration: none !important;
+    flex: 0 0 auto !important;
+    width: 90px !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    scroll-snap-align: start !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.category-card-img-wrapper {
+    width: 68px !important;
+    height: 68px !important;
+    border-radius: 50% !important;
+    padding: 3px !important;
+    background: transparent !important;
+    border: 2px solid transparent !important;
+    transition: all 0.25s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+.category-card-img-wrapper img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    transition: transform 0.3s ease !important;
+}
+.category-card-placeholder {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
+    background: var(--surface-2) !important;
+    border: 2px solid #ff5e36 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 1.4rem !important;
+    color: #ff5e36 !important;
+}
+
+.category-card-item:hover .category-card-img-wrapper {
+    border-color: rgba(255, 94, 54, 0.6) !important;
+    box-shadow: 0 0 14px rgba(255, 94, 54, 0.35) !important;
+    transform: translateY(-3px) !important;
+}
+.category-card-item:hover .category-card-name {
+    color: #ff5e36 !important;
+}
+
+/* Active Category Item Glowing Ring */
+.category-card-item.active .category-card-img-wrapper {
+    border: 2.5px solid #ff5e36 !important;
+    box-shadow: 0 0 22px rgba(255, 94, 54, 0.5), 0 4px 14px rgba(255, 94, 54, 0.35) !important;
+    transform: translateY(-4px) !important;
+}
+.category-card-item.active .category-card-img-wrapper img {
+    transform: scale(1.08) !important;
+}
+.category-card-item.active .category-card-name {
+    color: #ff5e36 !important;
+    font-weight: 700 !important;
+}
+
+.category-card-name {
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    margin-top: 0.5rem !important;
+    line-height: 1.2 !important;
+    transition: color 0.2s ease !important;
+}
+.category-card-count {
+    display: block !important;
+    font-size: 0.75rem !important;
+    color: var(--text-muted) !important;
+    margin-top: 2px !important;
+}
+
+
+
+
+
+
