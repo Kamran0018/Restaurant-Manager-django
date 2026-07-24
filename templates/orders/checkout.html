@@ -750,8 +750,8 @@ textarea.co-input {
                 <div class="co-items-list">
                   {% for item in cart_items %}
                   <div class="co-item-row">
-                    {% if item.menu_item.image %}
-                      <img src="{{ item.menu_item.image.url }}" alt="{{ item.menu_item.name }}" class="co-item-img">
+                    {% if item.menu_item.image_url %}
+                      <img src="{{ item.menu_item.image_url }}" alt="{{ item.menu_item.name }}" class="co-item-img">
                     {% else %}
                       <div class="co-item-img-ph"><i class="bi bi-egg-fried"></i></div>
                     {% endif %}

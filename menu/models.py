@@ -1,3 +1,5 @@
+import os
+from django.conf import settings
 from django.db import models
 
 
@@ -21,6 +23,27 @@ class Category(models.Model):
     @property
     def item_count(self):
         return self.items.filter(availability_status=True).count()
+
+    @property
+    def image_url(self):
+        if not self.image:
+            return None
+        try:
+            exact_path = os.path.join(settings.MEDIA_ROOT, self.image.name)
+            if os.path.exists(exact_path):
+                return self.image.url
+            
+            categories_dir = os.path.join(settings.MEDIA_ROOT, 'categories')
+            if os.path.exists(categories_dir):
+                target_base = os.path.basename(self.image.name)
+                clean_target = os.path.splitext(target_base)[0].replace(' ', '').lower()
+                for filename in os.listdir(categories_dir):
+                    clean_file = os.path.splitext(filename)[0].replace(' ', '').lower()
+                    if clean_file and (clean_file == clean_target or clean_target.startswith(clean_file[:5]) or clean_file.startswith(clean_target[:5])):
+                        return f"{settings.MEDIA_URL}categories/{filename}"
+            return self.image.url
+        except Exception:
+            return None
 
 
 class MenuItem(models.Model):
@@ -67,3 +90,25 @@ class MenuItem(models.Model):
     def review_count(self):
         from reviews.models import Review
         return Review.objects.filter(food_item=self).count()
+
+    @property
+    def image_url(self):
+        if not self.image:
+            return None
+        try:
+            exact_path = os.path.join(settings.MEDIA_ROOT, self.image.name)
+            if os.path.exists(exact_path):
+                return self.image.url
+
+            items_dir = os.path.join(settings.MEDIA_ROOT, 'menu_items')
+            if os.path.exists(items_dir):
+                target_base = os.path.basename(self.image.name)
+                clean_target = os.path.splitext(target_base)[0].replace(' ', '').replace('_', '').lower()
+                for filename in os.listdir(items_dir):
+                    clean_file = os.path.splitext(filename)[0].replace(' ', '').replace('_', '').lower()
+                    if clean_file and (clean_file == clean_target or clean_target.startswith(clean_file[:7]) or clean_file.startswith(clean_target[:7])):
+                        return f"{settings.MEDIA_URL}menu_items/{filename}"
+            return self.image.url
+        except Exception:
+            return None
+

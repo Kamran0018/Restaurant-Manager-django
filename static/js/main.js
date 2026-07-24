@@ -9,10 +9,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const themeIcon = document.getElementById('themeIcon');
     const html = document.documentElement;
 
-    // Load saved theme
+    // Load saved theme — default is always dark
     const savedTheme = localStorage.getItem('restro-theme') || 'dark';
-    html.setAttribute('data-bs-theme', savedTheme);
-    updateThemeIcon(savedTheme);
+    // Ensure it's a valid value; fall back to dark
+    const activeTheme = (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : 'dark';
+    html.setAttribute('data-bs-theme', activeTheme);
+    updateThemeIcon(activeTheme);
 
     if (themeToggle) {
         themeToggle.addEventListener('click', function () {

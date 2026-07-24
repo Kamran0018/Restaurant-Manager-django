@@ -14,14 +14,14 @@ class Command(BaseCommand):
 
         # Create Categories
         categories_data = [
-            {'name': 'Pizza', 'description': 'Authentic wood-fired pizzas with premium toppings', 'image': 'categories/Pizza.png'},
-            {'name': 'Burger', 'description': 'Gourmet burgers made with fresh patties', 'image': 'categories/Burgers.png'},
-            {'name': 'Pasta', 'description': 'Classic Italian pasta dishes', 'image': 'categories/Pasta.png'},
-            {'name': 'Drinks', 'description': 'Refreshing beverages and cocktails', 'image': 'categories/Drinks.png'},
-            {'name': 'Dessert', 'description': 'Sweet treats to end your meal', 'image': 'categories/Desserts.png'},
-            {'name': 'Indian', 'description': 'Authentic Indian cuisine', 'image': 'categories/Indian.png'},
-            {'name': 'Salads', 'description': 'Fresh and healthy salad bowls', 'image': 'categories/Salads.png'},
-            {'name': 'Appetizers', 'description': 'Starters to kick off your meal', 'image': 'categories/Appetizers.png'},
+            {'name': 'Pizza', 'description': 'Authentic wood-fired pizzas with premium toppings', 'image': 'categories/Pizz.jpeg'},
+            {'name': 'Burger', 'description': 'Gourmet burgers made with fresh patties', 'image': 'categories/Burger.jpeg'},
+            {'name': 'Pasta', 'description': 'Classic Italian pasta dishes', 'image': 'categories/Past.jpeg'},
+            {'name': 'Drinks', 'description': 'Refreshing beverages and cocktails', 'image': 'categories/Drink.jpeg'},
+            {'name': 'Dessert', 'description': 'Sweet treats to end your meal', 'image': 'categories/Dessert.jpeg'},
+            {'name': 'Indian', 'description': 'Authentic Indian cuisine', 'image': 'categories/India.jpeg'},
+            {'name': 'Salads', 'description': 'Fresh and healthy salad bowls', 'image': 'categories/Salad.jpeg'},
+            {'name': 'Appetizers', 'description': 'Starters to kick off your meal', 'image': 'categories/Appetizer.jpeg'},
         ]
 
         categories = {}
@@ -49,27 +49,27 @@ class Command(BaseCommand):
                 'description': 'Classic pizza with fresh mozzarella, San Marzano tomatoes, and aromatic basil on a perfectly crispy crust.',
                 'category': 'Pizza', 'price': 349, 'preparation_time': 20,
                 'is_vegetarian': True, 'is_featured': True, 'calories': 850,
-                'image': 'menu_items/Margherita Pizza.png',
+                'image': 'menu_items/MargheritaPizz.jpeg',
             },
             {
                 'name': 'Pepperoni Feast',
                 'description': 'Loaded with spicy pepperoni, mozzarella cheese, and our signature marinara sauce.',
                 'category': 'Pizza', 'price': 449, 'preparation_time': 25,
                 'is_spicy': True, 'is_featured': True, 'calories': 1100,
-                'image': 'menu_items/Pepperoni Feast.png',
+                'image': 'menu_items/PepperoniFeas.jpeg',
             },
             {
                 'name': 'BBQ Chicken Pizza',
                 'description': 'Smoky BBQ sauce, grilled chicken, red onions, cilantro, and a blend of three cheeses.',
                 'category': 'Pizza', 'price': 499, 'preparation_time': 25, 'calories': 1050,
-                'image': 'menu_items/BBQ Chicken Pizza.png',
+                'image': 'menu_items/BBQ ChickenPizz.jpeg',
             },
             {
                 'name': 'Veggie Supreme',
                 'description': 'A medley of bell peppers, mushrooms, olives, onions, and fresh tomatoes on a garlic herb crust.',
                 'category': 'Pizza', 'price': 399, 'preparation_time': 20,
                 'is_vegetarian': True, 'calories': 780,
-                'image': 'menu_items/Veggie Supreme.png',
+                'image': 'menu_items/VeggieSuprem.jpeg',
             },
 
             # Burgers
@@ -78,27 +78,27 @@ class Command(BaseCommand):
                 'description': 'Double smashed patties with American cheese, pickles, caramelized onions, and our special sauce.',
                 'category': 'Burger', 'price': 299, 'preparation_time': 15,
                 'is_featured': True, 'calories': 750,
-                'image': 'menu_items/Classic Smash Burger.png',
+                'image': 'menu_items/ClassicSmashBurge.jpeg',
             },
             {
                 'name': 'Spicy Chicken Burger',
                 'description': 'Crispy fried chicken breast with jalapeño mayo, lettuce, and pickled cucumbers.',
                 'category': 'Burger', 'price': 279, 'preparation_time': 15,
                 'is_spicy': True, 'calories': 680,
-                'image': 'menu_items/Spicy Chicken Burger.png',
+                'image': 'menu_items/SpicyChickenBurge.jpeg',
             },
             {
                 'name': 'Mushroom Swiss Burger',
                 'description': 'Angus beef patty topped with sautéed mushrooms and melted Swiss cheese.',
                 'category': 'Burger', 'price': 349, 'preparation_time': 18, 'calories': 820,
-                'image': 'menu_items/Mushroom Swiss Burger.png',
+                'image': 'menu_items/MushroomSwissBurge.jpeg',
             },
             {
                 'name': 'Paneer Tikka Burger',
                 'description': 'Marinated paneer patty with mint chutney, crispy onions, and fresh veggies.',
                 'category': 'Burger', 'price': 249, 'preparation_time': 15,
                 'is_vegetarian': True, 'calories': 550,
-                'image': 'menu_items/Paneer Tikka Burger.png',
+                'image': 'menu_items/PaneerTikkaBurge.jpeg',
             },
 
             # Pasta
@@ -107,20 +107,20 @@ class Command(BaseCommand):
                 'description': 'Fettuccine tossed in a rich, creamy Parmesan Alfredo sauce with garlic bread.',
                 'category': 'Pasta', 'price': 329, 'preparation_time': 20,
                 'is_vegetarian': True, 'is_featured': True, 'calories': 890,
-                'image': 'menu_items/Creamy Alfredo Pasta.png',
+                'image': 'menu_items/CreamyAlfredoPast.jpeg',
             },
             {
                 'name': 'Penne Arrabbiata',
                 'description': 'Penne pasta in a fiery tomato sauce with chili flakes, garlic, and fresh parsley.',
                 'category': 'Pasta', 'price': 289, 'preparation_time': 18,
                 'is_vegetarian': True, 'is_spicy': True, 'calories': 620,
-                'image': 'menu_items/Penne Arrabbiata.png',
+                'image': 'menu_items/PenneArrabbiat.jpeg',
             },
             {
                 'name': 'Chicken Carbonara',
                 'description': 'Spaghetti with crispy chicken, egg yolk, Pecorino Romano, and black pepper cream sauce.',
                 'category': 'Pasta', 'price': 379, 'preparation_time': 22, 'calories': 950,
-                'image': 'menu_items/Chicken Carbonara.png',
+                'image': 'menu_items/ChickenCarbonar.jpeg',
             },
 
             # Indian
@@ -129,28 +129,28 @@ class Command(BaseCommand):
                 'description': 'Tender chicken in a rich, creamy tomato-butter sauce with aromatic spices. Served with naan.',
                 'category': 'Indian', 'price': 399, 'preparation_time': 30,
                 'is_featured': True, 'calories': 580,
-                'image': 'menu_items/Butter Chicken.png',
+                'image': 'menu_items/ButterChicke.jpeg',
             },
             {
                 'name': 'Paneer Butter Masala',
                 'description': 'Soft paneer cubes in a luscious tomato-cashew gravy with butter and cream.',
                 'category': 'Indian', 'price': 349, 'preparation_time': 25,
                 'is_vegetarian': True, 'calories': 520,
-                'image': 'menu_items/Paneer Butter Masala.png',
+                'image': 'menu_items/PaneerButterMasal.jpeg',
             },
             {
                 'name': 'Chicken Biryani',
                 'description': 'Fragrant basmati rice layered with spiced chicken, saffron, and fried onions. Served with raita.',
                 'category': 'Indian', 'price': 359, 'preparation_time': 35,
                 'is_spicy': True, 'is_featured': True, 'calories': 650,
-                'image': 'menu_items/Chicken Biryani.png',
+                'image': 'menu_items/ChickenBiryan.jpeg',
             },
             {
                 'name': 'Dal Makhani',
                 'description': 'Black lentils slow-cooked overnight with butter, cream, and aromatic spices.',
                 'category': 'Indian', 'price': 249, 'preparation_time': 20,
                 'is_vegetarian': True, 'calories': 380,
-                'image': 'menu_items/Dal Makhani.png',
+                'image': 'menu_items/DalMakhan.jpeg',
             },
 
             # Drinks
@@ -159,28 +159,28 @@ class Command(BaseCommand):
                 'description': 'Creamy yogurt blended with fresh Alphonso mangoes, cardamom, and a hint of saffron.',
                 'category': 'Drinks', 'price': 149, 'preparation_time': 5,
                 'is_vegetarian': True, 'calories': 220,
-                'image': 'menu_items/Mango Lassi.png',
+                'image': 'menu_items/MangoLass.jpeg',
             },
             {
                 'name': 'Cold Brew Coffee',
                 'description': 'Smooth and rich cold brew coffee, slow-steeped for 18 hours for maximum flavor.',
                 'category': 'Drinks', 'price': 179, 'preparation_time': 3,
                 'is_vegetarian': True, 'calories': 5,
-                'image': 'menu_items/Cold Brew Coffee.png',
+                'image': 'menu_items/ColdBrewCoffe.jpeg',
             },
             {
                 'name': 'Fresh Lime Soda',
                 'description': 'Refreshing lime juice with soda water, a pinch of salt, and fresh mint leaves.',
                 'category': 'Drinks', 'price': 99, 'preparation_time': 3,
                 'is_vegetarian': True, 'calories': 40,
-                'image': 'menu_items/Fresh Lime Soda.png',
+                'image': 'menu_items/FreshLimeSod.png',
             },
             {
                 'name': 'Berry Smoothie',
                 'description': 'A blend of strawberries, blueberries, and raspberries with Greek yogurt.',
                 'category': 'Drinks', 'price': 199, 'preparation_time': 5,
                 'is_vegetarian': True, 'calories': 180,
-                'image': 'menu_items/Berry Smoothie.png',
+                'image': 'menu_items/BerrySmoothi.jpeg',
             },
 
             # Desserts
@@ -189,21 +189,21 @@ class Command(BaseCommand):
                 'description': 'Rich, warm chocolate cake with a molten center, served with vanilla bean ice cream.',
                 'category': 'Dessert', 'price': 249, 'preparation_time': 15,
                 'is_vegetarian': True, 'is_featured': True, 'calories': 480,
-                'image': 'menu_items/Chocolate Lava Cake.png',
+                'image': 'menu_items/ChocolateLavaCak.jpeg',
             },
             {
                 'name': 'Tiramisu',
                 'description': 'Classic Italian dessert with espresso-soaked ladyfingers and mascarpone cream.',
                 'category': 'Dessert', 'price': 299, 'preparation_time': 10,
                 'is_vegetarian': True, 'calories': 420,
-                'image': 'menu_items/tiramisu.png',
+                'image': 'menu_items/tiramis.jpeg',
             },
             {
                 'name': 'Gulab Jamun',
                 'description': 'Soft, golden milk-solid dumplings soaked in rose-cardamom sugar syrup.',
                 'category': 'Dessert', 'price': 149, 'preparation_time': 5,
                 'is_vegetarian': True, 'calories': 350,
-                'image': 'menu_items/gulab jamun.png',
+                'image': 'menu_items/gulabjamu.jpeg',
             },
 
             # Salads
@@ -212,13 +212,13 @@ class Command(BaseCommand):
                 'description': 'Crisp romaine lettuce, Parmesan, croutons, and house-made Caesar dressing.',
                 'category': 'Salads', 'price': 249, 'preparation_time': 10,
                 'is_vegetarian': True, 'calories': 350,
-                'image': 'menu_items/cesar_salad.png',
+                'image': 'menu_items/cesar_sala.jpeg',
             },
             {
                 'name': 'Grilled Chicken Salad',
                 'description': 'Mixed greens with grilled chicken, cherry tomatoes, avocado, and balsamic vinaigrette.',
                 'category': 'Salads', 'price': 299, 'preparation_time': 12, 'calories': 420,
-                'image': 'menu_items/grilled_chicken_salad.png',
+                'image': 'menu_items/grilled_chicken_sala.jpeg',
             },
 
             # Appetizers
@@ -227,21 +227,21 @@ class Command(BaseCommand):
                 'description': 'Crispy tortilla chips with melted cheese, jalapeños, salsa, sour cream, and guacamole.',
                 'category': 'Appetizers', 'price': 249, 'preparation_time': 12,
                 'is_vegetarian': True, 'is_spicy': True, 'calories': 550,
-                'image': 'menu_items/loaded_nachos.png',
+                'image': 'menu_items/loaded_nacho.jpeg',
             },
             {
                 'name': 'Chicken Wings',
                 'description': 'Crispy fried wings tossed in your choice of Buffalo, BBQ, or Honey Garlic sauce.',
                 'category': 'Appetizers', 'price': 329, 'preparation_time': 15,
                 'is_spicy': True, 'calories': 680,
-                'image': 'menu_items/chicken_wings.png',
+                'image': 'menu_items/chicken_wing.jpeg',
             },
             {
                 'name': 'Spring Rolls',
                 'description': 'Crispy vegetable spring rolls with sweet chili dipping sauce.',
                 'category': 'Appetizers', 'price': 199, 'preparation_time': 10,
                 'is_vegetarian': True, 'calories': 280,
-                'image': 'menu_items/spring_rolls.png',
+                'image': 'menu_items/spring_roll.jpeg',
             },
         ]
 

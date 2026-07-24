@@ -41,10 +41,16 @@ def menu_list_view(request):
     elif sort_by == 'newest':
         items = items.order_by('-created_at')
 
-    # Vegetarian filter
+    # Dietary filter
+    diet_filter = request.GET.get('diet', '')
     is_veg = request.GET.get('veg', '')
-    if is_veg:
+    if diet_filter == 'veg' or is_veg == '1' or is_veg == 'true':
         items = items.filter(is_vegetarian=True)
+        diet_filter = 'veg'
+    elif diet_filter == 'non_veg':
+        items = items.filter(is_vegetarian=False)
+    elif diet_filter == 'spicy':
+        items = items.filter(is_spicy=True)
 
     context = {
         'categories': categories,
@@ -52,6 +58,7 @@ def menu_list_view(request):
         'search_query': search_query,
         'selected_category': category_id,
         'sort_by': sort_by,
+        'diet_filter': diet_filter,
     }
     return render(request, 'menu/menu_list.html', context)
 

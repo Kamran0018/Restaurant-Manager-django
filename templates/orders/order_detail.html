@@ -222,8 +222,8 @@
                                 <tr class="border-bottom border-secondary-subtle">
                                     <td>
                                         <div class="d-flex align-items-center">
-                                            {% if item.menu_item.image %}
-                                                <img src="{{ item.menu_item.image.url }}" alt="{{ item.menu_item.name }}" class="rounded me-3" style="width: 50px; height: 50px; object-fit: cover;">
+                                            {% if item.menu_item.image_url %}
+                                                <img src="{{ item.menu_item.image_url }}" alt="{{ item.menu_item.name }}" class="rounded me-3" style="width: 50px; height: 50px; object-fit: cover;">
                                             {% else %}
                                                 <div class="rounded bg-secondary d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
                                                     <i class="bi bi-egg-fried text-muted"></i>

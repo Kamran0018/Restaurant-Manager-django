@@ -52,8 +52,8 @@
                             <tr>
                                 <td>
                                     <div class="d-flex align-items-center gap-3">
-                                        {% if cart_item.menu_item.image %}
-                                            <img src="{{ cart_item.menu_item.image.url }}"
+                                        {% if cart_item.menu_item.image_url %}
+                                            <img src="{{ cart_item.menu_item.image_url }}"
                                                  alt="{{ cart_item.menu_item.name }}"
                                                  class="cart-item-img">
                                         {% else %}

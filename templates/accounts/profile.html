@@ -15,7 +15,7 @@
         {% endif %}
         <h2 style="font-family: var(--font-display);">{{ user.get_full_name|default:user.username }}</h2>
         <p class="text-muted">{{ user.email }}</p>
-        <span class="food-badge featured">{{ user.get_role_display }}</span>
+        <span class="category-badge">{{ user.get_role_display }}</span>
     </div>
 </section>
 

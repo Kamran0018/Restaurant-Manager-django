@@ -550,34 +550,55 @@ body {
     top: 12px;
     left: 12px;
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
+    z-index: 10;
 }
 
 .food-badge {
-    padding: 4px 10px;
+    padding: 5px 12px;
     border-radius: 20px;
-    font-size: 0.7rem;
-    font-weight: 600;
+    font-size: 0.75rem;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
 }
 
 .food-badge.veg {
-    background: rgba(34, 197, 94, 0.2);
-    color: #22c55e;
-    border: 1px solid rgba(34, 197, 94, 0.3);
+    background: #15803d;
+    color: #ffffff;
+    border: 1px solid #22c55e;
+}
+
+.food-badge.non-veg {
+    background: #b91c1c;
+    color: #ffffff;
+    border: 1px solid #ef4444;
 }
 
 .food-badge.spicy {
-    background: rgba(239, 68, 68, 0.2);
-    color: #ef4444;
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: #c2410c;
+    color: #ffffff;
+    border: 1px solid #f97316;
 }
 
-.food-badge.featured {
-    background: var(--primary-glow);
-    color: var(--primary);
-    border: 1px solid var(--primary);
+.category-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: rgba(99, 102, 241, 0.25);
+    color: #a5b4fc;
+    border: 1px solid #6366f1;
+    display: inline-flex;
+    align-items: center;
 }
 
 .food-card-body {

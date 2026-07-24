@@ -24,8 +24,8 @@
             <!-- Image -->
             <div class="col-lg-6 animate-fade-left">
                 <div class="detail-image">
-                    {% if item.image %}
-                        <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                    {% if item.image_url %}
+                        <img src="{{ item.image_url }}" alt="{{ item.name }}">
                     {% else %}
                         <div class="food-card-placeholder" style="height: 400px; border-radius: 24px;">
                             <i class="bi bi-egg-fried" style="font-size: 5rem;"></i>
@@ -37,10 +37,12 @@
             <!-- Info -->
             <div class="col-lg-6 animate-fade-right">
                 <div class="detail-info">
-                    <div class="d-flex gap-2 mb-3">
-                        <span class="food-badge featured">{{ item.category.name }}</span>
+                    <div class="d-flex gap-2 mb-3 flex-wrap">
+                        <span class="category-badge">{{ item.category.name }}</span>
                         {% if item.is_vegetarian %}
-                            <span class="food-badge veg">Vegetarian</span>
+                            <span class="food-badge veg">🌱 Vegetarian</span>
+                        {% else %}
+                            <span class="food-badge non-veg">🍖 Non-Vegetarian</span>
                         {% endif %}
                         {% if item.is_spicy %}
                             <span class="food-badge spicy">🌶 Spicy</span>
@@ -101,8 +103,8 @@
                 <div class="col-lg-3 col-md-6 reveal-on-scroll">
                     <div class="food-card">
                         <div class="food-card-img" style="height: 180px;">
-                            {% if related.image %}
-                                <img src="{{ related.image.url }}" alt="{{ related.name }}" loading="lazy">
+                            {% if related.image_url %}
+                                <img src="{{ related.image_url }}" alt="{{ related.name }}" loading="lazy">
                             {% else %}
                                 <div class="food-card-placeholder"><i class="bi bi-egg-fried"></i></div>
                             {% endif %}
