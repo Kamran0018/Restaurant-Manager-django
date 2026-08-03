@@ -243,4 +243,4 @@ Includes unit tests utilizing `pytest` and `factory_boy` for model and view veri
 This project is licensed under the MIT License - see the LICENSE file for details.
 
 ## 45. Author Information
-Developed by the DineFlow Team.
+Developed by the KAMRAN
