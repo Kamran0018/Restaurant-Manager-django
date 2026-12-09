@@ -124,7 +124,7 @@
 
                     <div class="cart-summary-row">
                         <span class="text-muted">Subtotal</span>
-                        <span class="fw-500">₹{{ cart.total_price }}</span>
+                        <span class="fw-500">₹{{ subtotal|floatformat:2 }}</span>
                     </div>
                     <div class="cart-summary-row">
                         <span class="text-muted">Delivery Fee</span>
@@ -132,11 +132,11 @@
                     </div>
                     <div class="cart-summary-row">
                         <span class="text-muted">Tax (5%)</span>
-                        <span class="fw-500">₹{{ cart.total_price|floatformat:2 }}</span>
+                        <span class="fw-500">₹{{ tax|floatformat:2 }}</span>
                     </div>
                     <div class="cart-summary-row cart-summary-total" style="border-top: 2px solid var(--glass-border); padding-top: 1rem;">
                         <span>Total</span>
-                        <span class="text-gradient">₹{{ cart.total_price }}</span>
+                        <span class="text-gradient">₹{{ total|floatformat:2 }}</span>
                     </div>
 
                     <a href="{% url 'orders:checkout' %}" class="btn btn-gradient-primary w-100 py-3 mt-4">

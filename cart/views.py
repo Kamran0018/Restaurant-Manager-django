@@ -13,9 +13,16 @@ def cart_view(request):
     cart, created = Cart.objects.get_or_create(user=request.user)
     cart_items = cart.items.select_related('menu_item', 'menu_item__category').all()
 
+    subtotal = cart.total_price
+    tax = round(subtotal * 5 / 100, 2)
+    total = subtotal + tax
+
     context = {
         'cart': cart,
         'cart_items': cart_items,
+        'subtotal': subtotal,
+        'tax': tax,
+        'total': total,
     }
     return render(request, 'cart/cart.html', context)
 
